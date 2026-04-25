@@ -1,0 +1,48 @@
+.field-tooltip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.field-tooltip-icon {
+  color: var(--color-text-muted);
+  cursor: help;
+  flex-shrink: 0;
+  transition: color .15s;
+}
+.field-tooltip:hover .field-tooltip-icon {
+  color: var(--color-primary);
+}
+
+.field-tooltip-popup {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1F2A37;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  padding: 8px 12px;
+  border-radius: 6px;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(13, 10, 44, .15);
+  z-index: 300;
+  max-width: 240px;
+  white-space: normal;
+  text-align: left;
+}
+.field-tooltip-popup::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-bottom-color: #1F2A37;
+}
+
+.field-tooltip:hover .field-tooltip-popup { display: block; }

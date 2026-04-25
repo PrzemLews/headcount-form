@@ -1,0 +1,70 @@
+/* TailGrids Design System — tokens & base styles */
+
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/Inter-VariableFont_opsz_wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/Inter-Italic-VariableFont_opsz_wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* Brand */
+  --color-primary: #3758F9;
+  --color-primary-dark: #3048D9;
+  --color-primary-light: rgba(55, 88, 249, 0.10);
+  --color-secondary: #13C296;
+  --color-secondary-dark: #0FAF84;
+
+  /* Text */
+  --color-text-primary: #111928;
+  --color-text-body: #637381;
+  --color-text-muted: #9CA3AF;
+  --color-text-placeholder: #8D99A6;
+
+  /* Surfaces */
+  --color-white: #FFFFFF;
+  --color-gray-1: #F9FAFB;
+  --color-gray-2: #F3F4F6;
+  --color-gray-3: #E5E7EB;
+  --color-dark-3: #374151;
+
+  /* Stroke */
+  --color-stroke: #BEC8D2;
+
+  /* Semantic */
+  --color-danger: #F23030;
+  --color-danger-dark: #E10E0E;
+  --color-danger-bg: #FEE2E2;
+  --color-danger-deep: #7F1D1D;
+
+  --color-warning: #FBBF24;
+  --color-warning-deep: #92400E;
+  --color-warning-bg: #FEF3C7;
+  --color-warning-bg-soft: #FFFBEB;
+  --color-warning-text: #D97706;
+
+  --color-orange: #F27430;
+  --color-orange-bg: #FFF0E9;
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-white);
+  color: var(--color-text-primary);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 80px;
+}
