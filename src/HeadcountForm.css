@@ -147,19 +147,19 @@
 .issues-badge svg { flex-shrink: 0; }
 
 .comment-btn {
-  width: 32px; height: 32px;
-  border: 1.5px solid var(--color-stroke);
-  border-radius: 8px;
+  width: 36px; height: 36px;
+  border: 1.5px solid var(--color-primary);
+  border-radius: 10px;
   background: var(--color-white);
   cursor: pointer;
   display: flex; align-items: center; justify-content: center;
-  color: var(--color-text-body);
+  color: var(--color-primary);
   flex-shrink: 0;
   position: relative;
-  transition: border-color .15s, color .15s;
+  transition: border-color .15s, color .15s, background .15s;
 }
-.comment-btn:hover { border-color: var(--color-primary); color: var(--color-primary); }
-.comment-btn.active { border-color: var(--color-primary); color: var(--color-primary); }
+.comment-btn:hover { background: rgba(55, 88, 249, 0.18); }
+.comment-btn.active { background: rgba(55, 88, 249, 0.18); }
 
 .comment-btn-badge {
   position: absolute;
@@ -539,3 +539,170 @@
   transition: background .15s;
 }
 .btn-send-report:hover { background: var(--color-primary-dark); }
+
+.info-toast {
+  position: fixed;
+  top: 80px;
+  right: 24px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #E5EBFE;
+  border-radius: 12px;
+  padding: 14px 22px 14px 16px;
+  box-shadow: 0 6px 18px rgba(13, 10, 44, 0.08);
+  max-width: 380px;
+  animation: info-toast-in .25s ease-out;
+}
+.info-toast-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.info-toast-text {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--color-text-primary);
+}
+.info-toast-text strong { font-weight: 700; }
+.info-toast-close {
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: color .15s, background .15s;
+  flex-shrink: 0;
+}
+.info-toast-close:hover { color: var(--color-text-primary); background: rgba(55, 88, 249, 0.10); }
+
+@keyframes info-toast-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 25, 40, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 500;
+  padding: 24px;
+}
+
+.modal {
+  background: var(--color-white);
+  border-radius: 12px;
+  width: 100%;
+  max-width: 440px;
+  padding: 28px 28px 32px;
+  box-shadow: 0 20px 48px rgba(13, 10, 44, 0.18);
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition: background .15s;
+}
+.modal-close:hover { background: var(--color-gray-2); }
+
+.modal-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: 20px;
+}
+
+.modal-score-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.score-ring {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  position: relative;
+}
+.score-ring-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.modal-score-text {
+  font-size: 14px;
+  color: var(--color-text-primary);
+  line-height: 1.5;
+}
+
+.modal-divider {
+  height: 1px;
+  background: var(--color-gray-3);
+  margin: 0 0 20px;
+}
+
+.modal-instructions {
+  font-size: 14px;
+  color: var(--color-text-primary);
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+
+.modal-issue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.modal-issue {
+  display: flex;
+  gap: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-primary);
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: color .15s;
+}
+.modal-issue:hover { color: var(--color-primary-dark); }
+.modal-issue:hover span:last-child { text-decoration: underline; }
+.modal-issue-pct {
+  flex-shrink: 0;
+  width: 44px;
+}

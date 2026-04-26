@@ -146,7 +146,7 @@ const BIZ_COMMENTS = [
 
 const JOB_DESC_COMMENTS = [
   {
-    highlight: 'Address this issue to improve the quality score of the application by 12% (current score – 35%)',
+    highlight: 'Address this issue to improve the quality score of the application by 10% (current score – 35%)',
     authorTime: '3 minutes ago',
     body: 'The Job Description is missing measurable success criteria for the role. Add 2–3 outcomes the hire should achieve in their first 6 months so reviewers can evaluate impact.',
   },
@@ -157,11 +157,71 @@ const JOB_DESC_COMMENTS = [
   },
 ];
 
+type Issue = { pct: string; label: string };
+type QualityScoreModalProps = {
+  open: boolean;
+  onClose: () => void;
+  score: number;
+  ringColor: string;
+  message: React.ReactNode;
+  instructions: React.ReactNode;
+  issues: Issue[];
+  showDivider?: boolean;
+};
+const QualityScoreModal = ({ open, onClose, score, ringColor, message, instructions, issues, showDivider = true }: QualityScoreModalProps) => {
+  if (!open) return null;
+  const radius = 30;
+  const circumference = 2 * Math.PI * radius;
+  const offset = circumference * (1 - score / 100);
+  return (
+    <div className="modal-overlay" onClick={onClose}>
+      <div className="modal" onClick={(e) => e.stopPropagation()}>
+        <button className="modal-close" aria-label="Close" onClick={onClose}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+        <h2 className="modal-title">Quality Score Summary</h2>
+        <div className="modal-score-row">
+          <div className="score-ring">
+            <svg width="72" height="72" viewBox="0 0 72 72">
+              <circle cx="36" cy="36" r={radius} stroke="var(--color-gray-3)" strokeWidth="7" fill="none" />
+              <circle
+                cx="36" cy="36" r={radius}
+                stroke={ringColor} strokeWidth="7" fill="none"
+                strokeDasharray={circumference}
+                strokeDashoffset={offset}
+                strokeLinecap="round"
+                transform="rotate(-90 36 36)"
+              />
+            </svg>
+            <div className="score-ring-text">{score}%</div>
+          </div>
+          <div className="modal-score-text">{message}</div>
+        </div>
+        {showDivider && <div className="modal-divider" />}
+        {instructions && <p className="modal-instructions">{instructions}</p>}
+        <div className="modal-issue-list">
+          {issues.map((it, i) => (
+            <button key={i} className="modal-issue">
+              <span className="modal-issue-pct">{it.pct}</span>
+              <span>{it.label}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
 export default function HeadcountForm({ onNavigate }: Props) {
   const [activeField, setActiveField] = useState<string | null>(null);
   const [openPanel, setOpenPanel] = useState<null | 'biz' | 'jobReq' | 'jobDesc'>(null);
   const [bizIndex, setBizIndex] = useState(0);
   const [jobDescIndex, setJobDescIndex] = useState(0);
+  const [modalOpen, setModalOpen] = useState<null | 'summary' | 'submit'>(null);
+  const [toastOpen, setToastOpen] = useState(true);
 
   // Click-outside to close any panel
   useEffect(() => {
@@ -183,6 +243,27 @@ export default function HeadcountForm({ onNavigate }: Props) {
 
   return (
     <>
+      {toastOpen && (
+        <div className="info-toast" role="status">
+          <div className="info-toast-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="16" x2="12" y2="12" />
+              <line x1="12" y1="8" x2="12.01" y2="8" />
+            </svg>
+          </div>
+          <div className="info-toast-text">
+            AI Assistant generated <strong>3 suggestions</strong> for Business Justification content.
+          </div>
+          <button className="info-toast-close" aria-label="Dismiss" onClick={() => setToastOpen(false)}>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+      )}
+
       <nav className="navbar sticky">
         <a className="navbar-logo" href="#">
           <div className="navbar-logo-mark">N</div>
@@ -381,11 +462,39 @@ export default function HeadcountForm({ onNavigate }: Props) {
       </div>
 
       <footer className="sticky-footer">
-        <button className="btn-send">Send for Review</button>
-        <button className="quality-score">
+        <button className="btn-send" onClick={() => setModalOpen('submit')}>Send for Review</button>
+        <button className="quality-score" onClick={() => setModalOpen('summary')}>
           <strong>Quality Score:</strong> <span className="score-value">35%</span>
         </button>
       </footer>
+
+      <QualityScoreModal
+        open={modalOpen === 'summary'}
+        onClose={() => setModalOpen(null)}
+        score={80}
+        ringColor="var(--color-secondary)"
+        message={<>Your current score (<strong>80%</strong>) is within the acceptable range (<strong>75-100%</strong>).</>}
+        instructions="You can raise this score by resolving the issues found by the AI Assistant:"
+        showDivider={false}
+        issues={[
+          { pct: '+10%', label: '1 non-critical issue in Business Justification' },
+          { pct: '+10%', label: '1 non-critical issue in Job Description' },
+        ]}
+      />
+      <QualityScoreModal
+        open={modalOpen === 'submit'}
+        onClose={() => setModalOpen(null)}
+        score={40}
+        ringColor="var(--color-danger)"
+        message={<>Your score (<strong>40%</strong>) is below the <strong>75%</strong> minimum required to submit. Resolve the following issues to continue:</>}
+        instructions=""
+        showDivider={false}
+        issues={[
+          { pct: '+25%', label: 'Critical issue in Business Justification' },
+          { pct: '+25%', label: 'Critical issue in Job Requirements' },
+          { pct: '+10%', label: '1 non-critical issue in Job Description' },
+        ]}
+      />
     </>
   );
 }

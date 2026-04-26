@@ -5,13 +5,13 @@
 }
 
 .field-tooltip-icon {
-  color: var(--color-text-muted);
+  color: var(--color-primary);
   cursor: help;
   flex-shrink: 0;
   transition: color .15s;
 }
 .field-tooltip:hover .field-tooltip-icon {
-  color: var(--color-primary);
+  color: var(--color-primary-dark);
 }
 
 .field-tooltip-popup {
@@ -31,7 +31,8 @@
   pointer-events: none;
   box-shadow: 0 4px 12px rgba(13, 10, 44, .15);
   z-index: 300;
-  max-width: 240px;
+  width: max-content;
+  max-width: 320px;
   white-space: normal;
   text-align: left;
 }
