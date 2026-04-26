@@ -35,7 +35,7 @@ type CommentPanelProps = {
   open: boolean;
   index: number;
   total: number;
-  highlight: string;
+  highlight: React.ReactNode;
   highlightVariant?: 'warning' | 'critical';
   authorTime: string;
   body: string;
@@ -131,27 +131,29 @@ const CommentButton = ({ badge, active, onClick }: CommentBtnProps) => (
 
 type Props = { onNavigate: (page: string) => void };
 
-const BIZ_COMMENTS = [
+type CommentEntry = { highlight: React.ReactNode; authorTime: string; body: string };
+
+const BIZ_COMMENTS: CommentEntry[] = [
   {
-    highlight: 'Address this issue to improve the quality score of the application by 10% (current score – 65%)',
+    highlight: <><strong>Non-critical issue:</strong> resolve to raise your quality score <strong>by 10%</strong>.</>,
     authorTime: '5 minutes ago',
     body: 'The Business Justification should include consequence of inaction. In other words — what happens if you don\'t hire? Please add this information in the field.',
   },
   {
-    highlight: 'Address this issue to improve the quality score of the application by 8% (current score – 65%)',
+    highlight: <><strong>Non-critical issue:</strong> resolve to raise your quality score <strong>by 8%</strong>.</>,
     authorTime: '8 minutes ago',
     body: 'The justification does not mention an expected timeline for hiring. Reviewers need to know whether this is an immediate need or a planned future hire.',
   },
 ];
 
-const JOB_DESC_COMMENTS = [
+const JOB_DESC_COMMENTS: CommentEntry[] = [
   {
-    highlight: 'Address this issue to improve the quality score of the application by 10% (current score – 35%)',
+    highlight: <><strong>Non-critical issue:</strong> resolve to raise your quality score <strong>by 10%</strong>.</>,
     authorTime: '3 minutes ago',
     body: 'The Job Description is missing measurable success criteria for the role. Add 2–3 outcomes the hire should achieve in their first 6 months so reviewers can evaluate impact.',
   },
   {
-    highlight: 'Address this issue to improve the quality score of the application by 10% (current score – 35%)',
+    highlight: <><strong>Non-critical issue:</strong> resolve to raise your quality score <strong>by 10%</strong>.</>,
     authorTime: '6 minutes ago',
     body: 'There is no mention of the reporting structure or team size. Candidates and reviewers need to understand where this role sits within the organisation.',
   },
@@ -392,7 +394,7 @@ export default function HeadcountForm({ onNavigate }: Props) {
                   open={openPanel === 'jobReq'}
                   index={0}
                   total={1}
-                  highlight="Critical issue: this must be resolved before the form can be submitted for review."
+                  highlight={<><strong>Critical issue:</strong> must be resolved before submission. Currently lowers your quality score <strong>by 25%</strong>.</>}
                   highlightVariant="critical"
                   authorTime="1 minute ago"
                   body="The Job Requirements field does not specify the minimum years of experience required. Please add a clear seniority level and experience range to help candidates self-qualify."

@@ -412,11 +412,12 @@
 }
 .comment-highlight-text {
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 400;
   color: var(--color-warning-deep);
   line-height: 1.5;
   font-style: italic;
 }
+.comment-highlight-text strong { font-weight: 700; }
 
 /* Critical (red) variant */
 .comment-highlight-bar.critical {
